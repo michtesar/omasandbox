@@ -231,6 +231,12 @@ private slots:
         QCOMPARE(game.elementName(), QString("Magma"));
         QCOMPARE(game.describe("sand").value("name").toString(), QString("Písek"));
 
+        // Closing keeps the world for next time.
+        window->close();
+        World kept(Assets::elements(), 8, 8);
+        QVERIFY(SaveFile::read(kept, dir.filePath("data/last.png"), nullptr));
+        QCOMPARE(kept.count(), game.world().count());
+
         QVERIFY2(warnings.isEmpty(), qPrintable(warnings.join('\n')));
     }
 };

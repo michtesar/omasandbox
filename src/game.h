@@ -103,7 +103,7 @@ public:
     void begin();
     // Nothing moves for this long, or until something is drawn.
     void hold(double seconds);
-    void keep(); // so begin() can, next time
+    Q_INVOKABLE void keep(); // so begin() can, next time
     static QString displayName(const Element &e);
     Look look() const;
     Q_INVOKABLE void setBackdrop(const QColor &color);
