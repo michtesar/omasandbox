@@ -1,0 +1,21 @@
+# Fireworks over a lake.
+size 240 130
+seed 13
+fill rock_wall 0 -4 -1 -1
+line sand 0 -5 60 -5 16
+line sand 180 -5 -1 -5 16
+fill water 60 -14 180 -5
+ticks 300
+mound dirt 20 40 22 6
+mound dirt 222 40 26 5
+scatter grass_seed 0 60 40 -20 0.05
+scatter grass_seed 200 60 -1 -20 0.05
+ticks 200
+dot firework 34 100
+dot firework 70 96
+dot firework 122 92
+dot firework 168 98
+dot firework 204 90
+dot firework 96 108
+dot firework 146 110
+ticks 58

@@ -1,0 +1,9 @@
+# Sand falls, spreads into a heap, keeps every grain and goes to sleep.
+size 80 60
+fill sand 30 4 49 23
+expect count sand = 400
+settle 600
+expect count sand = 400
+expect at 40 59 sand
+expect at 2 59 empty
+expect asleep

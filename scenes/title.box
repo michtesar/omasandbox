@@ -1,0 +1,21 @@
+# What the app opens with the first time: its own name, about to fall apart.
+size 240 120
+seed 7
+fill rock_wall 0 -5 -1 -1
+hills dirt 9 3 90
+fill grass_seed 0 40 0 40
+scatter grass_seed 0 60 -1 -12 0.012
+text gold 34 34 4 O
+text sand 59 34 4 M
+text magma 84 34 4 A
+text wood 109 34 4 S
+text ice 134 34 4 A
+text copper 159 34 4 N
+text brick 184 34 4 D
+text water 91 70 3 B
+text plant 111 70 3 O
+text snow 131 70 3 X
+dot sapling 126 -16
+dot sapling 200 -16
+dot frog 150 -18
+dot human 176 -18

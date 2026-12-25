@@ -1,0 +1,19 @@
+# Water freezes, melts and boils; magma meets water and turns to basalt.
+size 60 40
+fill water 10 30 20 39
+temp 10 30 20 39 -60
+ticks 120
+expect count ice > 60
+temp 10 30 20 39 60
+ticks 600
+expect count ice < 5
+expect count water > 60
+temp 10 30 20 39 400
+ticks 60
+expect count steam > 15
+
+clear
+fill water 0 30 -1 -1
+fill magma 28 20 32 24
+ticks 200
+expect count basalt > 5

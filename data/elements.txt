@@ -1,0 +1,615 @@
+# Every element, one per line:
+#   key: Name | category | phase | colours | properties
+# and further down, what happens when two of them touch. docs/elements.md
+# explains the properties. Order is the order of the buttons.
+
+# ---- tools ----
+erase: Erase | tools | tool | f7a8c4 |
+drag: Drag | tools | tool | b9c7a4 |
+pick: Pick | tools | tool | 8fd3c1 |
+mix: Mix | tools | tool | d6c79a |
+heat: Heat | tools | tool | e5402e |
+cool: Cool | tools | tool | 3a6df0 |
+shock: Shock | tools | tool | f4e04d |
+smash: Smash | tools | tool | 8d8f98 |
+paint: Paint | tools | tool | b77be0 |
+wind: Wind | tools | tool | a9d6e5 |
+info: Look up | tools | tool | 5f8f95 |
+
+# ---- land ----
+sand: Sand | land | powder | e8cf8b dcbf74 f1dca0 d0b066 | dens=1600 melt=1700>molten_glass tags=soil zap=glass_shard
+wet_sand: Wet sand | land | powder | b89a5c a98b50 c4a869 | dens=1950 visc=0.8 hot=100>sand tags=soil
+dirt: Dirt | land | powder | 7a5230 6b4628 875d39 5f3e23 | dens=1250 visc=0.3 melt=1200>magma tags=soil
+mud: Mud | land | powder | 4f3722 473019 58402a | dens=1700 visc=0.9 hot=100>mudstone cold=-2>permafrost tags=soil
+rock: Rock | land | powder | 83817d 716f6b 939089 65635f | dens=2550 visc=0.4 melt=950>magma hard=0.5 break=gravel
+rock_wall: Rock wall | land | solid | 6f6d69 625f5b 7b7873 56534f | dens=2600 melt=950>magma hard=0.55 break=rock
+gravel: Gravel | land | powder | 9c9790 857f77 aea99f 736d66 | dens=1680 visc=0.2 melt=950>magma hard=0.4 break=sand
+sandstone: Sandstone | land | solid | cfa866 c29a58 dab679 b88e4e | dens=2300 pat=bands melt=1700>magma hard=0.4 break=sand
+mudstone: Mudstone | land | solid | 5d4a38 53412f 695542 | dens=1800 hard=0.3 break=dirt
+clay: Clay | land | powder | a8755f 9b6a55 b3816b | dens=1750 visc=0.95 hot=900>brick tags=soil
+clay_soil: Clay soil | land | powder | 8a5a42 7d4f38 97664c | dens=1600 visc=0.6 hot=900>brick tags=soil
+snow: Snow | land | powder | f3f8ff e3edf9 ffffff | dens=300 visc=0.6 temp=-6 melt=1>water flow=0.12 hard=0.02 break=.
+hail: Hail | land | powder | dceaf5 cfdfec | dens=917 temp=-10 melt=1>water flow=0.12 hard=0.1 break=snow
+ice: Ice | land | solid | b5dcf2 a4d0ea c9e8f8 | dens=917 temp=-12 melt=1>water flow=0.12 hard=0.15 break=snow tags=clear
+permafrost: Permafrost | land | solid | 6f7f86 63737a 7d8d94 | dens=1700 temp=-10 melt=1>mud flow=0.12 hard=0.35 break=dirt tags=soil
+mycelium: Mycelium | land | powder | 8f7f91 7f6f82 a290a3 | dens=1250 visc=0.4 burn=0.01,120>ash tags=soil,organic
+mulch: Mulch | land | powder | 5c2f1c 4d2615 6d3b25 | dens=500 visc=0.4 burn=0.02,220>ash tags=soil,organic
+compost: Compost | land | powder | 3d2b18 332312 4a3620 | dens=700 visc=0.4 burn=0.01,220>ash tags=soil,organic
+basalt: Basalt | land | powder | 3f4046 36373c 4a4b52 | dens=2580 visc=0.75 melt=1150>magma hard=0.6 break=gravel
+obsidian: Obsidian | land | solid | 1d1626 2a2036 130e1a 4b3c63 | dens=2400 melt=1100>magma hard=0.75 break=glass_shard
+limestone: Limestone | land | solid | cfc8b4 c2baa4 dbd5c3 | dens=2700 pat=bands hot=900>quicklime hard=0.4 break=quicklime
+marble: Marble | land | solid | e6e3df d8d4cf f3f1ee b9b5b2 | dens=2710 hot=900>quicklime hard=0.45 break=gravel
+granite: Granite | land | solid | a58d86 8b7a77 bfa79e 5e5453 | dens=2750 melt=1250>magma hard=0.65 break=gravel
+chalk: Chalk | land | powder | f1efe6 e6e3d7 | dens=2200 visc=0.5 hot=900>quicklime
+quicklime: Quicklime | land | powder | e9e7de dcd9ce | dens=2300 melt=2600>magma
+
+# ---- liquids ----
+water: Water | liquids | liquid | 3b82e6 3579db 428bee | dens=997 cond=0.04 boil=100>steam freeze=-1>ice tags=wet,clear,water
+salt_water: Salt water | liquids | liquid | 4a90dd 4287d4 5399e5 | dens=1030 cond=0.35 hot=103>salt freeze=-6>ice tags=wet,clear,water
+sugar_water: Sugar water | liquids | liquid | 7eaee6 74a4dd | dens=1040 cond=0.02 hot=104>caramel freeze=-3 tags=wet,clear,water,sweet
+dirty_water: Dirty water | liquids | liquid | 4b7355 43694d 557d5e | dens=1005 cond=0.1 boil=101>steam freeze=-2 tags=wet
+seltzer: Sparkling water | liquids | liquid | 7fb8ec 8cc2f2 | dens=1001 cond=0.05 boil=100>steam freeze=-1 tags=wet,clear,water
+oil: Oil | liquids | liquid | 4a3a26 3f311f 56452f | dens=850 visc=0.35 burn=0.15,130>smoke boil=350
+lamp_oil: Lamp oil | liquids | liquid | c08a3e b47f35 | dens=800 visc=0.15 burn=0.35,420 boil=250
+gasoline: Gasoline | liquids | liquid | d9c25a cfb74d | dens=740 burn=0.8,45 boil=90
+alcohol: Alcohol | liquids | liquid | c6dbe4 bbd1db | dens=790 burn=0.6,60 boil=78 freeze=-114
+acid: Acid | liquids | liquid | a6e22e 97d420 b6ec46 | dens=1100 cond=0.2 hard=0.9 act=acid,acid_gas boil=110>acid_gas freeze=-10 glow=0.25
+magma: Magma | liquids | liquid | ff5a14 ff7a1f e83d0c ffa02e | dens=2600 visc=0.8 temp=1250 cold=760>basalt hard=0.6 glow=0.9 cond=0.2 flow=0.02
+slime: Slime | liquids | liquid | 5fd35b 53c650 6de069 | dens=1200 visc=0.85 freeze=-5 hot=130>dirty_water
+glue: Glue | liquids | liquid | f2ecd6 e8e1c8 | dens=1150 visc=0.93
+cement: Cement | liquids | liquid | a6a39c 9a978f b1aea7 | dens=1440 visc=0.7 life=1400,2600>concrete
+foam: Foam | liquids | liquid | eef4fb e2ebf6 | dens=60 visc=0.6 life=200,900 hard=0
+soap: Soap | liquids | liquid | cfc4ef c3b7e6 | dens=1020 visc=0.3 freeze=-5 tags=clean
+bleach: Bleach | liquids | liquid | e6ecd8 dbe3ca | dens=1080 freeze=-7 tags=clean
+dye: Dye | liquids | liquid | e0457b 7b4fe0 38b98a e0a53a | dens=1000 freeze=-2 tags=wet
+ink: Ink | liquids | liquid | 1a1a2e 14142a | dens=1020 freeze=-2 burn=0
+vinegar: Vinegar | liquids | liquid | e6d9a8 dccf9b | dens=1010 cond=0.2 freeze=-2 boil=101>steam
+juice: Juice | liquids | liquid | e8872c f0953a | dens=1050 freeze=-2 tags=wet,sweet
+soda: Soda | liquids | liquid | 4a2016 3f1a11 5a2a1d | dens=1040 freeze=-2 tags=wet,sweet
+milk: Milk | liquids | liquid | f7f4ea efebdd | dens=1030 freeze=-1 hot=100>yogurt
+cream: Cream | liquids | liquid | f8efcf f2e7c0 | dens=990 visc=0.5 freeze=-1>ice_cream
+honey: Honey | liquids | liquid | e9a51f dd9816 f2b434 | dens=1420 visc=0.92 hot=140>caramel tags=sweet
+sap: Sap | liquids | liquid | c77f2a b87020 | dens=1100 visc=0.85 burn=0.05,150 tags=sweet
+caramel: Caramel | liquids | liquid | b4641b a55812 | dens=1500 visc=0.9 hot=220>ash cold=30>candy temp=150 tags=sweet
+chocolate_melt: Melted chocolate | liquids | liquid | 5b3018 4f2812 | dens=1300 visc=0.75 temp=45 cold=28>chocolate tags=sweet
+ketchup: Ketchup | liquids | liquid | c7261b b81e14 | dens=1150 visc=0.85 freeze=-3
+mayo: Mayo | liquids | liquid | f3e9b8 eadfa9 | dens=950 visc=0.9 freeze=-3
+broth: Broth | liquids | liquid | c99a45 bd8d39 | dens=1010 temp=70 freeze=-1 boil=102>steam tags=wet
+tea: Tea | liquids | liquid | a55f22 98541b | dens=1000 temp=70 freeze=-1 boil=100>steam tags=wet
+coffee: Coffee | liquids | liquid | 3a2114 301a0e | dens=1000 temp=70 freeze=-1 boil=100>steam tags=wet
+blood: Blood | liquids | liquid | b01a1a 9f1414 | dens=1060 visc=0.1 freeze=-2 hot=110>rust cond=0.1
+poison: Poison | liquids | liquid | 4ac42f 3fb526 | dens=1100 freeze=-6 glow=0.12
+antidote: Antidote | liquids | liquid | 5ad7c8 4ccabb | dens=1010 freeze=-3
+vaccine: Vaccine | liquids | liquid | a9d8ee 9ccde4 | dens=1010 freeze=-3
+mercury: Mercury | liquids | liquid | c3c6cd b4b7bf d4d7dd | dens=13600 cond=0.9 boil=357 freeze=-39 tags=shiny flow=0.7
+liquid_nitrogen: Liquid nitrogen | liquids | liquid | cfe6f2 c2dcea | dens=807 temp=-200 hot=-196>nitrogen flow=0.8 hard=0
+liquid_hydrogen: Liquid hydrogen | liquids | liquid | b7c7f0 a9bae6 | dens=71 temp=-255 hot=-253>hydrogen burn=1,20 flow=0.8
+liquid_oxygen: Liquid oxygen | liquids | liquid | 8fb7f2 82abe8 | dens=1141 temp=-186 hot=-183>oxygen flow=0.8
+liquid_helium: Liquid helium | liquids | liquid | e8dcf5 ddd0ec | dens=145 temp=-270 hot=-268>helium flow=0.8
+nitro: Nitroglycerin | liquids | liquid | d8e27a ccd66c | dens=1590 visc=0.2 boom=7,tfc
+napalm: Napalm | liquids | liquid | d8803a cb732e | dens=950 visc=0.85 burn=0.7,700
+
+# ---- life ----
+plant: Plant | life | solid | 3f9b3a 358a31 4cab46 | dens=1050 burn=0.05,90>ash hot=140>dead_plant freeze=-8 hard=0.05 tags=plant,organic
+dead_plant: Dead plant | life | powder | 8f7a3f 806c35 | dens=400 visc=0.6 burn=0.2,60>ash hard=0.05 tags=organic
+grass: Grass | life | solid | 5cb544 4ea539 6bc452 3f942f | dens=1050 act=stem,0.15 life=1,4 burn=0.1,50>ash hot=120>dead_plant freeze=-8 hard=0.03 tags=plant,organic
+grass_seed: Grass seed | life | powder | a7b85a 97a84c | dens=700 act=seed,grass burn=0.1,40>ash tags=organic
+algae: Algae | life | liquid | 2f7d46 286f3c 388c50 | dens=998 visc=0.7 hot=90>dirty_water hard=0.03 tags=plant,organic
+kelp: Kelp | life | solid | 3d6b2f 335c26 4a7b3a | dens=1050 act=kelp,0.35 life=8,34 hot=110>dead_plant hard=0.05 tags=plant,organic
+coral: Coral | life | solid | f2718c e85f9e f79a74 d957b5 | dens=1500 act=kelp,0.95 life=4,16 hot=70>quicklime hard=0.25 break=sand
+moss: Moss | life | solid | 5f7f35 53722c 6c8d40 | dens=600 act=spread,0.03 life=6,14 burn=0.05,60>ash hot=120>dead_plant hard=0.03 tags=plant,organic
+lichen: Lichen | life | solid | a3b68c 94a87d b5c69e | dens=700 act=spread,0.008 life=4,10 burn=0.03,60>ash hard=0.05 tags=plant,organic
+vine: Vine | life | solid | 2f7a2c 276b25 3b8a37 | dens=1050 act=hang,0.35 life=8,45 burn=0.08,70>ash hot=140>dead_plant hard=0.05 tags=plant,organic
+seeds: Seeds | life | powder | c9a466 b9945a | dens=700 act=seed,flower_stem burn=0.1,40>ash tags=organic
+flower_stem: Flower stem | life | solid | 4a9c3c 3f8c33 | dens=1050 act=stem,petal,0.2 life=5,12 burn=0.1,50>ash hot=120>dead_plant hard=0.03 tags=plant,organic hidden
+petal: Petal | life | solid | ff6fa5 ffb13d b07bff ff5a5a ffe06b 7fb4ff | dens=300 pat=place act=spread,0.2 life=2,3 burn=0.15,30>ash hot=120>dead_plant hard=0.02 tags=plant,organic
+pollen: Pollen | life | powder | ffd84a f2ca3a | dens=300 burn=0.2,20 tags=organic
+sapling: Sapling | life | solid | 6fae3e 62a033 | dens=900 act=tree,tree_trunk,5 life=16,32>leaves burn=0.05,90>ash hard=0.05 tags=plant,organic
+pinecone: Pine cone | life | solid | 7a5a34 6b4d2a | dens=900 act=tree,tree_trunk,-9 life=18,34>needles burn=0.05,90>ash hard=0.05 tags=organic
+tree_trunk: Trunk | life | solid | 6a4526 5c3a1f 795030 | dens=750 pat=wood burn=0.025,420>charcoal hot=320>charcoal hard=0.25 break=sawdust tags=organic
+leaves: Leaves | life | solid | 3f8f35 4c9f40 357f2c 5cae4c | dens=500 burn=0.12,60>ash hot=150>dead_plant hard=0.03 break=. tags=plant,organic
+needles: Needles | life | solid | 24603a 1c5230 2f6f46 | dens=500 burn=0.16,50>ash hot=150>dead_plant hard=0.03 break=. tags=plant,organic
+bamboo_shoot: Bamboo shoot | life | solid | 7fae45 6f9e39 8fbd54 | dens=700 act=stem,leaves,0 life=14,40 burn=0.03,160>ash hard=0.2 break=sawdust tags=plant,organic
+cactus: Cactus | life | solid | 4f8f4a 437f3f 5f9f58 | dens=900 pat=wood act=stem,petal,0.05 life=4,14 burn=0.02,140>ash hard=0.12 tags=plant,organic
+mushroom_spore: Mushroom spore | life | powder | c9b7a0 bba992 | dens=500 act=seed,mushroom_stalk burn=0.1,30>ash tags=organic
+mushroom_stalk: Mushroom stalk | life | solid | e6dcc8 dacfb9 | dens=600 act=stem,mushroom_cap,0 life=3,7 burn=0.05,60>ash hard=0.04 tags=organic hidden
+mushroom_cap: Mushroom cap | life | solid | c5392e b52f26 e8e0d4 | dens=600 act=spread,0.25 life=2,4 burn=0.05,60>ash hard=0.04 tags=organic
+cell: Cell | life | liquid | 74c9a0 66bb92 | dens=1005 visc=0.5 freeze=-3 hot=70>dirty_water tags=organic
+germ: Germ | life | liquid | a5c23a 95b22e | dens=1001 visc=0.6 hot=75>. freeze=-20 tags=organic
+bone: Bone | life | solid | ece5d3 dfd7c3 | dens=1900 hard=0.35 break=quicklime
+worm: Worm | life | powder | d98a86 cc7c78 | dens=1050 act=crawl,0.2 burn=0.03,60>ash hot=60>meat cold=-6>meat hard=0.05 tags=critter,flesh,organic
+ant: Ant | life | powder | 2a1a14 3a241b | dens=600 act=walk,11 burn=0.1,30>ash hot=60>ash cold=-10>ash hard=0.02 tags=critter,organic
+termite: Termite | life | powder | c9a679 bb986c | dens=600 act=walk,11 burn=0.1,30>ash hot=60>ash cold=-10>ash hard=0.02 tags=critter,organic
+spider: Spider | life | powder | 1c1c22 2b2b33 | dens=600 act=walk,12 burn=0.1,30>ash hot=60>ash cold=-10>ash hard=0.02 tags=critter,organic
+slug: Slug | life | powder | a08a5a 917c4e | dens=1050 act=walk,1 burn=0.03,40>ash hot=55>slime cold=-6>slime hard=0.02 tags=critter,organic
+snail: Snail | life | powder | b57a4a a66d3f d09a66 | dens=1100 act=walk,11 burn=0.03,40>ash hot=55>quicklime cold=-6>quicklime hard=0.1 tags=critter,organic
+fly: Fly | life | powder | 3b3f4a 4a4f5c | dens=600 act=fly,0.6 burn=0.2,20>ash hot=60>ash cold=-10>ash hard=0.01 tags=critter,organic
+firefly: Firefly | life | powder | e9f07a d6e85a | dens=600 act=fly,0.25 burn=0.2,20>ash hot=60>ash cold=-10>ash hard=0.01 glow=1.6,d9ff5a tags=critter,organic
+bee: Bee | life | powder | f2b91f 2b2417 | dens=600 act=fly,0.5 burn=0.2,20>ash hot=60>ash cold=-10>ash hard=0.01 tags=critter,organic
+butterfly: Butterfly | life | powder | f28c28 5aa9f2 f25a8c b98cf2 | dens=600 act=fly,0.3 burn=0.2,20>ash hot=60>ash cold=-10>ash hard=0.01 tags=critter,organic
+bird: Bird | life | powder | 5f87b8 a86a4a d9d4c8 | dens=600 act=fly,0.7 burn=0.05,60>ash hot=70>meat cold=-25>feather hard=0.05 break=feather tags=critter,flesh,organic
+bat: Bat | life | powder | 3a2f3f 2f2534 | dens=600 act=fly,0.8 burn=0.05,60>ash hot=70>meat cold=-15>meat hard=0.05 tags=critter,flesh,organic
+rat: Rat | life | powder | 77706c 6a6360 | dens=1000 act=walk,2 burn=0.05,60>ash hot=70>meat cold=-15>meat hard=0.05 tags=critter,flesh,organic
+frog: Frog | life | powder | 5fae3c 519e30 | dens=1000 act=hop,2 burn=0.03,60>ash hot=60>meat cold=-8>meat hard=0.05 tags=critter,flesh,organic
+fish: Fish | life | powder | f08a3c e8e2d8 6aa7d8 | dens=1010 act=swim,0.4 burn=0.03,60>ash hot=60>cooked_fish cold=-8>frozen_meat hard=0.05 tags=critter,flesh,organic
+jellyfish: Jellyfish | life | powder | c98cf0 a9b8ff | dens=1000 act=swim,0.12 hot=50>dirty_water hard=0.01 glow=0.7,b58cff tags=critter,organic
+human: Human | life | powder | 3d6fb0 a8483f 4d8a52 8a5aa0 | dens=1060 act=body,human_head life=1>meat burn=0.03,160>bone hot=160>cooked_meat cold=-35>frozen_meat hard=0.1 break=blood tags=flesh,organic
+human_head: Head | life | powder | e8b48c c98a5f 8a5a3c f2cbaa | dens=1060 act=head life=1>meat burn=0.03,160>bone hot=160>cooked_meat cold=-35>frozen_meat hard=0.1 break=blood tags=flesh,organic hidden
+zombie: Zombie | life | powder | 5f8a52 4f7845 6f9a60 | dens=1000 act=walk,1 burn=0.06,120>ash hot=200>ash hard=0.1 break=rotten_meat tags=organic
+primordial_soup: Primordial soup | life | liquid | 7a8f3a 6c812f | dens=1010 visc=0.2 freeze=-2 hot=105>dirty_water tags=wet
+
+# ---- powders ----
+concrete: Concrete | powders | powder | a3a19c 95938d b0aea9 | dens=2300 visc=0.6 hard=0.55 break=dust melt=1500>magma
+dust: Dust | powders | powder | 9a938a 8c857c | dens=500 burn=0.6,8 hard=0
+ash: Ash | powders | powder | 8a8784 7c7976 989590 | dens=700 hard=0.02 melt=1400>molten_glass
+charcoal: Charcoal | powders | powder | 2b2826 221f1d 35312f | dens=450 burn=0.02,900>ash hard=0.15 break=dust
+coal: Coal | powders | powder | 1e1d20 171619 2b2a2e | dens=1350 burn=0.012,1500>ash hard=0.3 break=dust
+tinder: Tinder | powders | powder | b8894e a97b42 | dens=300 visc=0.5 burn=0.5,120>ash
+sawdust: Sawdust | powders | powder | d2a86c c69c60 | dens=300 burn=0.3,50>ash hard=0.01
+wax: Wax | powders | powder | e8dcb4 ded1a6 | dens=900 visc=0.7 melt=60 hard=0.05
+incense: Incense | powders | powder | 8a4f3a 7c4431 | dens=600 burn=0.05,900>ash flame=fragrance
+rust: Rust | powders | powder | 9c4a1f 8c4019 ab5628 | dens=2500 cond=0.1 melt=1540>molten_iron hard=0.2 tags=magnetic
+sulfur: Sulfur | powders | powder | ece04a e0d33c | dens=2070 burn=0.2,160>stench flame=cold_fire melt=115 hard=0.05
+salt: Salt | powders | powder | f4f2ee e8e5e0 | dens=2160 melt=801 hard=0.05
+sodium: Sodium | powders | powder | b9b2a0 aaa391 | dens=970 cond=0.7 burn=0.2,60 melt=98 hard=0.1
+potassium: Potassium | powders | powder | a59fa8 98929b | dens=890 cond=0.7 burn=0.2,60 melt=64 hard=0.1
+calcium: Calcium | powders | powder | d6d2c4 cac6b7 | dens=1550 cond=0.5 melt=842 hard=0.2
+magnesium: Magnesium | powders | powder | b5b7ba a7a9ad | dens=1740 cond=0.6 burn=0.08,240>ash flame=flash melt=650 hard=0.2
+lye: Lye | powders | powder | dfe3ea d2d7df | dens=2130 melt=323 hard=0.9
+thermite: Thermite | powders | powder | 8a5a4a 7d4f40 | dens=1900 burn=0.05,160>molten_iron flame=plasma
+gunpowder: Gunpowder | powders | powder | 4a4a48 3e3e3c 585856 | dens=1100 boom=3,fc
+uranium: Uranium | powders | powder | 5a7d3a 4c6d2f 6b9047 | dens=19100 melt=1132 hard=0.6 glow=0.35,7dff3a act=emit,radiation,0.004
+radium: Radium | powders | powder | 9fe0c8 8fd2ba | dens=5500 melt=700 hard=0.4 glow=0.9,6affd0 act=emit,radiation,0.012
+diamond: Diamond | powders | powder | bff0f7 a7e4ef e3fbff | dens=3510 hard=0.97 hot=3500>charcoal tags=clear
+ruby: Ruby | powders | powder | d81e4a c0153d f04a70 | dens=4000 hard=0.9 melt=2044 tags=clear
+emerald: Emerald | powders | powder | 1fb870 17a563 3fd48c | dens=2760 hard=0.85 melt=1300 tags=clear
+gold_coin: Gold coins | powders | powder | f2c230 e4b220 ffd95a | dens=19300 cond=0.9 melt=1064>molten_gold hard=0.3 tags=shiny
+metal_scrap: Metal scrap | powders | powder | 7c7f86 6c6f76 8d9098 | dens=5000 cond=0.6 melt=1450>molten_iron hard=0.4 tags=magnetic
+glass_shard: Glass shards | powders | powder | b9d8dc a9c9ce cfe6e9 | dens=2500 melt=1500>molten_glass hard=0.2 tags=clear
+feather: Feather | powders | powder | e8e6e0 d6d3cb | dens=2 visc=0.85 burn=0.3,20 hard=0
+confetti: Confetti | powders | powder | f25a5a f2c84a 5ad28a 5a9df2 c07af2 | dens=100 visc=0.5 burn=0.3,30>ash hard=0
+glitter: Glitter | powders | powder | ffd1f2 c9f0ff fff3b0 d5c4ff | dens=1300 melt=250>molten_plastic hard=0
+bead: Beads | powders | powder | f2575a 57b8f2 f2d257 62d977 | dens=1100 melt=230>molten_plastic hard=0.1
+rubber_ball: Rubber balls | powders | powder | e84a7f 4ab0e8 f0b040 | dens=1100 burn=0.03,240>smoke hard=0.4
+borax: Borax | powders | powder | eef0f2 e2e5e8 | dens=1730 melt=743
+
+# ---- solids ----
+wall: Wall | solids | solid | 6e6e78 65656f | hard=1 flow=0
+wood: Wood | solids | solid | 9a6a3a 8c5e31 a87645 7f552b | dens=700 pat=wood burn=0.02,520>charcoal hot=330>charcoal hard=0.25 break=sawdust flow=0.15 tags=organic
+glass: Glass | solids | solid | b6d9de a9ced4 c5e4e8 | dens=2500 melt=1500 hard=0.12 break=glass_shard tags=clear
+stained_glass: Stained glass | solids | solid | d9484f e6a83c 4fb36b 4a86d9 9a5ad0 | dens=2500 pat=place melt=1500>molten_glass hard=0.12 break=glass_shard tags=clear
+brick: Brick | solids | solid | b0503a a34630 bb5c44 9a8f86 | dens=1900 pat=brick melt=1540>magma hard=0.5 break=gravel
+ruins: Ruins | solids | solid | 8d8a80 7e7b71 6c7a5a 9c998f | dens=2100 pat=brick melt=1400>magma hard=0.3 break=gravel
+adobe: Adobe | solids | solid | b88a58 ac7e4d c49766 | dens=1600 pat=bands melt=1300>magma hard=0.35 break=dirt
+porcelain: Porcelain | solids | solid | f0ede6 e6e2da | dens=2400 melt=1750>magma hard=0.25 break=glass_shard
+straw: Straw | solids | solid | dcc062 cfb354 e7cd74 | dens=120 pat=wood burn=0.25,70>ash hard=0.03 tags=organic
+paper: Paper | solids | solid | f2efe6 eae6db | dens=700 burn=0.3,60>ash hard=0.02 tags=organic
+cardboard: Cardboard | solids | solid | b88f5c ab8351 | dens=600 burn=0.15,110>ash hard=0.05 tags=organic
+cloth: Cloth | solids | solid | b9435a a8384e | dens=400 pat=check burn=0.12,110>ash hard=0.05 tags=organic
+plastic: Plastic | solids | solid | d5d8de c9ccd3 | dens=1050 burn=0.02,300>toxic_smoke melt=250 hard=0.2 break=bead
+rubber: Rubber | solids | solid | 2f2f33 28282b | dens=1100 burn=0.02,420>toxic_smoke hard=0.5 flow=0.08
+insulation: Insulation | solids | solid | efb4c2 e6a7b6 | dens=100 flow=0 hard=0.1
+sponge: Sponge | solids | solid | eccb4f dfbd42 f5d968 | dens=100 pat=dots act=sponge,6 burn=0.08,60>ash hard=0.03
+bamboo: Bamboo | solids | solid | a9b75a 9aa84c b9c66c | dens=700 pat=wood burn=0.02,300>ash hard=0.25 break=sawdust tags=organic
+gel: Gel | solids | solid | 7fd6e8 72c9dc | dens=1100 hot=120>water hard=0.05 flow=0.1 tags=clear
+iron: Iron | solids | solid | 9a9da3 8d9096 a7aab0 | dens=7870 cond=0.8 flow=0.8 melt=1538 hard=0.7 break=metal_scrap tags=metal,shiny,magnetic
+steel: Steel | solids | solid | 7f868f 737a83 8c939c | dens=7850 cond=0.7 flow=0.7 melt=1455 hard=0.85 break=metal_scrap tags=metal,shiny,magnetic
+copper: Copper | solids | solid | c8743c bb6831 d58249 | dens=8960 cond=0.97 flow=1 melt=1085 hard=0.55 break=metal_scrap tags=metal,shiny
+gold: Gold | solids | solid | f0bf35 e3b127 fad057 | dens=19300 cond=0.95 flow=0.9 melt=1064 hard=0.45 break=gold_coin tags=metal,shiny
+silver: Silver | solids | solid | d3d6dc c6cad1 e2e5ea | dens=10490 cond=0.99 flow=1 melt=962 hard=0.45 break=metal_scrap tags=metal,shiny
+tin: Tin | solids | solid | b4b8b8 a7abab | dens=7265 cond=0.7 flow=0.7 melt=232 hard=0.35 break=metal_scrap tags=metal,shiny
+lead: Lead | solids | solid | 5c6070 515564 | dens=11340 cond=0.5 flow=0.5 melt=327 hard=0.5 break=metal_scrap tags=metal
+zinc: Zinc | solids | solid | a7b1bb 99a4ae | dens=7140 cond=0.7 flow=0.7 melt=420 hard=0.45 break=metal_scrap tags=metal,shiny
+nickel: Nickel | solids | solid | b0ab98 a39e8b | dens=8900 cond=0.7 flow=0.7 melt=1455 hard=0.6 break=metal_scrap tags=metal,shiny,magnetic
+aluminum: Aluminum | solids | solid | c2c8cc b5bcc1 | dens=2710 cond=0.85 flow=0.9 melt=660 hard=0.4 break=metal_scrap tags=metal,shiny
+tungsten: Tungsten | solids | solid | 60605c 545450 | dens=19300 cond=0.6 flow=0.7 melt=3422 hard=0.92 break=metal_scrap tags=metal
+titanium: Titanium | solids | solid | 8a8d92 7d8086 | dens=4500 cond=0.4 flow=0.4 melt=1668 hard=0.93 break=metal_scrap tags=metal,shiny
+gallium: Gallium | solids | solid | aab4c4 9da8b9 | dens=5900 cond=0.6 flow=0.6 melt=30 hard=0.2 break=metal_scrap tags=metal,shiny
+bronze: Bronze | solids | solid | a9753a 9b692f b8844a | dens=8770 cond=0.6 flow=0.7 melt=950 hard=0.6 break=metal_scrap tags=metal,shiny
+brass: Brass | solids | solid | c9a645 bb9838 | dens=8550 cond=0.6 flow=0.7 melt=930 hard=0.55 break=metal_scrap tags=metal,shiny
+mirror: Mirror | solids | solid | dfe9f0 cfdce6 | dens=2500 melt=1500>molten_glass hard=0.12 break=glass_shard tags=shiny
+dry_ice: Dry ice | solids | solid | e9f1f7 dde8f1 | dens=1560 temp=-85 hot=-78>carbon_dioxide flow=0.3 hard=0.1
+skin: Skin | solids | solid | e3ae8a d6a07b | dens=1000 burn=0.02,160>ash hot=200>cooked_meat hard=0.08 break=blood tags=flesh,organic
+
+# ---- energy ----
+fire: Fire | energy | energy | 5a1408 c0300c f26a14 ffb12e ffe98a | temp=820 life=14,52>smoke pat=age glow=1.5,ff7a1e
+cold_fire: Cold fire | energy | energy | 1b2a6a 2b5fd6 4fa0ff b0e4ff | temp=-140 life=14,52 pat=age glow=1.4,4a9cff
+plasma: Plasma | energy | energy | 7a2bd8 b05cff e0a5ff fff0ff | temp=6500 life=30,110 pat=age glow=2.4,b070ff
+light: Light | energy | energy | fff6cc fffbe6 | act=ray,3 life=160,260 glow=1.4,ffe9a8
+laser: Laser | energy | energy | ff2a4a ff5a70 | act=ray,220 life=90,140 glow=2.2,ff1f45
+radiation: Radiation | energy | energy | 6bff3a 9dff70 | act=ray,8 life=40,130 glow=1.1,5dff2a
+neutron: Neutron | energy | energy | a8c4ff d0deff | act=ray,30 life=100,240 glow=0.8,88aaff
+electric: Spark | energy | energy | fff27a bfe9ff | temp=400 life=4,12 glow=2.4,cfe4ff
+lightning: Lightning | energy | energy | ffffff | act=bolt,electric glow=3,cfe0ff
+flash: Flash | energy | energy | 5a5a50 d8d4b0 ffffff | temp=500 life=8,26 pat=age glow=3,fff4d0
+heat_ray: Heat ray | energy | energy | ff7a3a ffa060 | act=ray,420 life=60,100 glow=1.6,ff6a20
+freeze_ray: Freeze ray | energy | energy | 7ad8ff b0ecff | act=ray,-160 life=60,100 glow=1.6,5ac8ff
+blessing: Blessing | energy | energy | fff0a8 fffbe0 ffe27a | temp=20 life=20,70 glow=1.6,ffe89a
+spark_red: Red spark | energy | energy | 5a0f14 ff3a4a ffc0c0 | temp=200 life=16,46 pat=age glow=2,ff3a4a hidden
+spark_blue: Blue spark | energy | energy | 0f1f5a 3a7aff c0d8ff | temp=200 life=16,46 pat=age glow=2,3a7aff hidden
+spark_green: Green spark | energy | energy | 0f4a1c 3aff6a c8ffd4 | temp=200 life=16,46 pat=age glow=2,3aff6a hidden
+spark_gold: Gold spark | energy | energy | 5a3a0a ffc23a fff0c0 | temp=200 life=16,46 pat=age glow=2,ffc23a hidden
+
+# ---- weapons ----
+bomb: Bomb | weapons | powder | 3a3a40 2f2f34 | dens=2000 boom=10,tfc
+tnt: TNT | weapons | solid | c23a2e b53226 e8dcc8 | dens=1600 pat=brick boom=11,fc
+c4: C-4 | weapons | solid | d9d3bd cec8b1 | dens=1600 boom=16,c
+dynamite: Dynamite | weapons | powder | c8402f b83628 | dens=1400 visc=0.7 boom=8,fc
+grenade: Grenade | weapons | powder | 4f6340 435636 | dens=2200 life=110,130 boom=8,flc
+landmine: Land mine | weapons | powder | 5a5d4a 4e513f | dens=2600 visc=1 act=mine hard=0.2 boom=10,fc
+fuse: Fuse | weapons | solid | 8a7b5a 7c6e4e | dens=500 burn=0.9,10 cond=0 hard=0.05 zap=fire
+nuke: Nuke | weapons | powder | 6a7a3a 5c6b30 e6d23a | dens=3000 boom=48,tc>nuke_fire
+h_bomb: Hydrogen bomb | weapons | powder | 8a929c 7c848e c23a2e | dens=3000 boom=80,tc>plasma
+nuke_fire: Nuclear fire | weapons | energy | 7a2a0a ff7a1a ffd84a fffbe0 | temp=4200 life=40,150>radiation pat=age glow=2.6,ffa040 hidden
+dirty_bomb: Dirty bomb | weapons | powder | 6a6a3a 5e5e31 | dens=2500 boom=12,tc>radiation
+cold_bomb: Cold bomb | weapons | powder | 4a7ac2 3d6cb3 | dens=2000 boom=12,tc>cold_fire
+hot_bomb: Hot bomb | weapons | powder | c25a2a b34e20 | dens=2000 boom=9,tc>plasma
+emp_bomb: Electric bomb | weapons | powder | 3a8ac2 2f7ab0 | dens=2000 boom=12,tc>electric
+antimatter_bomb: Antimatter bomb | weapons | powder | b84ad8 a63cc6 | dens=2500 boom=30,tc>.
+water_bomb: Water balloon | weapons | powder | 4aa8f2 3c9ae4 | dens=1100 boom=5,tf>water
+party_popper: Party popper | weapons | powder | f25aa8 f2d24a | dens=800 boom=8,tfc>confetti
+smoke_grenade: Smoke grenade | weapons | powder | 7a8088 6d737b | dens=1900 life=60,80 boom=9,lfc>smoke
+flashbang: Flashbang | weapons | powder | b8bcc2 a9adb4 | dens=1900 life=60,80 boom=9,lfc>flash
+greek_fire: Greek fire | weapons | liquid | 7ac23a 8ad24a | dens=850 visc=0.4 burn=1,420 flame=fire temp=440
+firework: Firework | weapons | powder | d83a5a 3a7ad8 d8b03a | dens=1200 act=rocket,fire life=26,64 boom=10,tl>any_spark
+rocket: Rocket | weapons | powder | d8dce2 c23a3a | dens=1200 act=rocket,fire boom=10,t
+fireball: Fireball | weapons | powder | ff8a2a ffb04a ff6a1a | dens=1500 temp=900 boom=7,t glow=2,ff7a1a
+tornado: Tornado | weapons | powder | 9aa4ae 8a949e | dens=1500 act=tornado,dust_cloud,9 life=500,800 hard=1
+earthquake: Earthquake | weapons | powder | 8a6a4a 7a5c3e | dens=9000 act=quake,26 life=180,260 hard=1
+tsunami: Tsunami | weapons | powder | 2a6ad8 3a7ae8 | act=wave,salt_water
+meteor: Meteor | weapons | powder | 6a4a3a ff7a2a 8a5a40 | dens=4000 temp=1300 hard=0.9 boom=18,t>magma glow=1.4,ff6a1a
+
+# ---- gases ----
+steam: Steam | gases | gas | d8e4ee cddbe7 | dens=0.6 temp=125 cold=92>water alpha=0.5
+smoke: Smoke | gases | gas | 4a4a4e 3f3f43 56565b | dens=0.8 life=160,420 alpha=0.55
+hydrogen: Hydrogen | gases | gas | 9ab4f2 | dens=0.09 burn=1,6 alpha=0.35 cold=-253>liquid_hydrogen
+oxygen: Oxygen | gases | gas | 9ad8f2 | dens=1.43 alpha=0.3 cold=-183>liquid_oxygen
+nitrogen: Nitrogen | gases | gas | b8c8d8 | dens=1.25 alpha=0.3 cold=-196>liquid_nitrogen
+helium: Helium | gases | gas | e8d0f2 | dens=0.18 alpha=0.35 cold=-269>liquid_helium
+carbon_dioxide: Carbon dioxide | gases | gas | 8a9096 | dens=1.98 alpha=0.35 cold=-79>dry_ice
+methane: Methane | gases | gas | b0c88a | dens=0.55 burn=1,14 alpha=0.35
+propane: Propane | gases | gas | c8b88a | dens=1.9 burn=1,22 alpha=0.4
+ammonia: Ammonia | gases | gas | a8d0b8 | dens=0.7 alpha=0.4
+chlorine: Chlorine | gases | gas | c8e03a | dens=3.2 alpha=0.5
+neon: Neon | gases | gas | f28a5a | dens=0.9 alpha=0.4 cond=0.6 act=lamp glow=2.2,ff5a2a
+xenon: Xenon | gases | gas | 8ab0f2 | dens=5.9 alpha=0.4 cond=0.6 act=lamp glow=2.2,5a9aff
+ozone: Ozone | gases | gas | 8ac0f8 | dens=2.1 alpha=0.45 life=900,1800>oxygen
+acid_gas: Acid gas | gases | gas | b8e85a | dens=1.8 alpha=0.5 life=500,1200
+toxic_smoke: Toxic smoke | gases | gas | 4a5a3a 3f4f30 | dens=1.0 life=400,900 alpha=0.6
+smog: Smog | gases | gas | 7a7468 6e685d | dens=1.25 life=900,1800 alpha=0.6
+stench: Stench | gases | gas | 7a8a2a 6c7c22 | dens=1.1 life=400,1000 alpha=0.5
+fragrance: Fragrance | gases | gas | f0a8d0 e89ac8 | dens=1.0 life=300,800 alpha=0.4
+bubble: Bubbles | gases | gas | c8e8ff e8d8ff | dens=1.1 life=200,700 alpha=0.35
+dust_cloud: Dust cloud | gases | gas | a89a80 998b72 | dens=1.25 life=80,300 alpha=0.45
+cloud: Cloud | gases | gas | e8eef5 dce4ee | dens=1.2 act=cloud,0 alpha=0.75
+rain_cloud: Rain cloud | gases | gas | 7a8796 6d7a89 | dens=1.2 act=cloud,water,0.012 alpha=0.85
+snow_cloud: Snow cloud | gases | gas | c8d4e2 bccad9 | dens=1.2 act=cloud,snow,0.008 alpha=0.85
+hail_cloud: Hail cloud | gases | gas | a8b8ca 9aabbf | dens=1.2 act=cloud,hail,0.006 alpha=0.85
+thunder_cloud: Thunder cloud | gases | gas | 4a5060 3f4554 | dens=1.2 act=cloud,lightning,0.00006 alpha=0.92
+acid_cloud: Acid cloud | gases | gas | 9ab85a 8caa4e | dens=1.2 act=cloud,acid,0.006 alpha=0.85
+fire_cloud: Fire cloud | gases | gas | d85a2a b8461c | dens=1.2 act=cloud,fire,0.02 alpha=0.85 glow=0.5,ff5a1a
+
+# ---- food ----
+meat: Meat | food | powder | c8484a b83c3e d8605e | dens=1050 visc=0.9 hot=75>cooked_meat freeze=-5 burn=0.01,220>ash hard=0.08 break=blood tags=flesh,organic
+cooked_meat: Cooked meat | food | powder | 7a4a2c 6c3f24 8a5836 | dens=1000 visc=0.9 hot=260>burnt_food burn=0.02,200>ash hard=0.08 tags=organic
+rotten_meat: Rotten meat | food | powder | 7a7a4a 6c6c3e | dens=1000 visc=0.9 hot=200>ash hard=0.06 tags=organic
+raw_fish: Raw fish | food | powder | f0a08a e8927a | dens=1050 visc=0.9 hot=70>cooked_fish hard=0.06 tags=organic
+cooked_fish: Cooked fish | food | powder | d8b88a cca97a | dens=1000 visc=0.9 hot=260>burnt_food hard=0.06 tags=organic
+burnt_food: Burnt food | food | powder | 2a211c 211915 | dens=700 burn=0.02,200>ash hard=0.08 tags=organic
+sugar: Sugar | food | powder | fbfaf6 f1efe9 | dens=1590 melt=170>caramel burn=0.02,60 hard=0.03 tags=sweet
+flour: Flour | food | powder | f3ead6 e9dfc9 | dens=600 burn=0.5,10 hard=0
+dough: Dough | food | powder | ecd9ab e2ce9d | dens=1100 visc=0.97 hot=95>bread hard=0.04 tags=organic
+bread: Bread | food | powder | c98e4a b87e3c d8a25e | dens=400 visc=0.9 hot=170>toast burn=0.04,160>ash hard=0.04 break=crumbs tags=organic
+toast: Toast | food | powder | 8a5526 7b4a1e | dens=380 visc=0.8 hot=260>burnt_food burn=0.05,140>ash hard=0.05 break=crumbs tags=organic
+crumbs: Crumbs | food | powder | c8a06a b8905a | dens=350 burn=0.1,60>ash hard=0 tags=organic
+yeast: Yeast | food | powder | c9b38a bba57c | dens=700 hot=70>dust tags=organic
+egg: Egg | food | powder | f0e2cc e6d6bd | dens=1080 hot=85>boiled_egg hard=0.02 break=yolk
+yolk: Yolk | food | liquid | f5b82a eaac1e | dens=1030 visc=0.8 hot=70>scrambled_egg
+boiled_egg: Boiled egg | food | powder | fbf3e4 f5d978 | dens=1080 hot=260>burnt_food tags=organic
+scrambled_egg: Scrambled egg | food | powder | f7d765 efcb52 | dens=1000 visc=0.9 hot=240>burnt_food tags=organic
+butter: Butter | food | solid | f6dd7a efd368 | dens=911 melt=33 hard=0.05
+cheese: Cheese | food | solid | f2b83a e8ab2b f8c856 | dens=1080 pat=dots melt=65 hard=0.08 break=crumbs
+yogurt: Yogurt | food | liquid | f6f0e2 efe8d7 | dens=1050 visc=0.85 freeze=-2>ice_cream
+ice_cream: Ice cream | food | powder | f7d9e0 f5ecd6 9a6a4a | dens=600 visc=0.95 temp=-14 hot=2>cream flow=0.15 tags=sweet
+chocolate: Chocolate | food | solid | 5a3018 4c2611 6a3c20 | dens=1300 pat=check hot=36>chocolate_melt hard=0.08 tags=sweet
+candy: Candy | food | powder | f25a7a 5ac8f2 f2d25a 8af27a | dens=1500 hot=160>caramel hard=0.1 tags=sweet
+gingerbread: Gingerbread | food | solid | a8662e 985a26 | dens=600 burn=0.04,160>ash hard=0.08 break=crumbs tags=organic
+wheat_seed: Wheat seed | food | powder | d8b060 c8a050 | dens=750 act=seed,wheat burn=0.1,40>ash break=flour tags=organic
+wheat: Wheat | food | solid | d9b84a caa93d e6c75e | dens=300 act=stem,wheat_seed,0 life=6,12 burn=0.2,50>ash hard=0.03 break=flour tags=plant,organic
+corn: Corn | food | powder | f5cf3a eac02c | dens=750 hot=180>popcorn break=flour burn=0.05,60>ash tags=organic
+popcorn: Popcorn | food | powder | fbf4dc f2e6c0 | dens=60 burn=0.1,60>ash hard=0 tags=organic
+rice: Rice | food | powder | f2efe4 e8e4d6 | dens=850 hot=240>burnt_food tags=organic
+potato: Potato | food | powder | c09a5a b08c4e | dens=1080 visc=0.5 hot=100>baked_potato hard=0.08 break=mash tags=organic
+baked_potato: Baked potato | food | powder | a87a3a f0d890 | dens=1000 visc=0.6 hot=260>burnt_food break=mash tags=organic
+mash: Mashed potato | food | powder | f2e2a4 e9d795 | dens=1050 visc=0.95 hot=260>burnt_food tags=organic
+tomato: Tomato | food | powder | e0392c d22f22 | dens=1000 hot=100>ketchup hard=0.02 break=ketchup tags=organic
+lettuce: Lettuce | food | solid | 8fd05a 7fc24c 9fdc6c | dens=400 burn=0.03,60>ash hot=120>dead_plant hard=0.02 tags=plant,organic
+pumpkin: Pumpkin | food | solid | e8822a da741e f2943c | dens=700 pat=wood burn=0.02,140>ash hard=0.1 tags=organic
+grape: Grapes | food | powder | 7a3a8a 6c2f7c 8a4a9a | dens=1050 hard=0.01 break=juice tags=organic,sweet
+apple: Apple | food | powder | d8362e 7fb83a c82c26 | dens=900 hard=0.03 break=juice tags=organic,sweet
+nut: Nuts | food | powder | a8763e 986934 | dens=1000 burn=0.04,200>ash hard=0.15 break=nut_butter tags=organic
+nut_butter: Nut butter | food | liquid | b8864a aa793e | dens=1100 visc=0.94 burn=0.02,160>ash
+coffee_bean: Coffee beans | food | powder | 4a2c1a 3f2414 | dens=700 hard=0.1 break=coffee_ground tags=organic
+coffee_ground: Ground coffee | food | powder | 3a2214 301b0f | dens=400 tags=organic
+tea_leaf: Tea leaves | food | powder | 4a6a2e 3f5d26 | dens=300 burn=0.1,60>ash tags=organic
+herb: Herbs | food | powder | 5a8a3a 4d7c30 | dens=300 burn=0.1,60>fragrance tags=plant,organic
+spice: Spice | food | powder | c8602a a84a1c d8902a | dens=500 burn=0.1,40>fragrance tags=organic
+baking_soda: Baking soda | food | powder | f6f7f5 ebedea | dens=2200 hot=200>carbon_dioxide
+
+# ---- machines ----
+wire: Wire | machines | solid | a8542a 9a4a22 | cond=1 flow=0.9 hard=0.4 melt=1085>molten_copper tags=metal
+battery: Battery | machines | solid | 3a8a4a 2f7a3f d8c23a | act=battery hard=0.4 break=acid tags=machine
+light_bulb: Light bulb | machines | solid | 8a8468 9a9476 | cond=1 act=lamp glow=2.6,ffe2a0 hard=0.1 break=glass_shard tags=machine
+led_red: Red LED | machines | solid | 7a1a20 8a2228 | cond=1 act=lamp glow=2.6,ff2a3a hard=0.2 break=glass_shard tags=machine
+led_green: Green LED | machines | solid | 1a6a2a 227a32 | cond=1 act=lamp glow=2.4,3aff5a hard=0.2 break=glass_shard tags=machine
+led_blue: Blue LED | machines | solid | 1a2f8a 223a9a | cond=1 act=lamp glow=2.8,3a6aff hard=0.2 break=glass_shard tags=machine
+heater: Heater | machines | solid | a83a2a 983022 | act=heat,260 hard=0.6 break=metal_scrap flow=0 glow=0.35,ff3a1a tags=machine
+super_heater: Super heater | machines | solid | d8501a c84412 | act=heat,1900 hard=0.8 break=metal_scrap flow=0 glow=0.9,ff5a1a tags=machine
+cooler: Cooler | machines | solid | 2a5aa8 224e98 | act=heat,-40 hard=0.6 break=metal_scrap flow=0 tags=machine
+super_cooler: Super cooler | machines | solid | 1a8ad8 1280c8 | act=heat,-200 hard=0.8 break=metal_scrap flow=0 glow=0.4,3ab0ff tags=machine
+electric_heater: Electric heater | machines | solid | 7a3a34 6c302a | cond=1 act=heat,900 hard=0.6 break=metal_scrap flow=0 glow=1.6,ff4a1a tags=machine
+sensor: Sensor | machines | solid | 7a4aa8 6c3e98 | act=sensor,0 hard=0.5 break=metal_scrap tags=machine
+pressure_plate: Pressure plate | machines | solid | 8a8d94 7c7f86 | act=sensor,1 hard=0.5 break=metal_scrap tags=machine
+gate: Electric gate | machines | solid | 4a5a6a 3f4e5d | cond=1 act=gate glow=0.5,5ad8ff hard=0.7 break=metal_scrap tags=machine pat=check
+filter: Filter | machines | solid | 5a7a6a 4e6c5d | act=filter hard=0.6 break=metal_scrap tags=machine pat=check
+pipe: Pipe | machines | solid | 4a6a4a 3f5d3f | act=pipe hard=0.6 break=metal_scrap tags=machine
+cloner: Cloner | machines | solid | d8c02a c8b01f | act=clone,0.12 hard=0.9 tags=machine pat=check
+slow_cloner: Slow cloner | machines | solid | a89a3a 988b30 | act=clone,0.012 hard=0.9 tags=machine pat=check
+electric_cloner: Electric cloner | machines | solid | d88a2a c87c1f | cond=1 act=clone,0.3 hard=0.9 tags=machine pat=check
+mixer: Mixer | machines | solid | 8a7a9a 7c6c8c | act=mixer hard=0.6 break=metal_scrap tags=machine pat=check
+grinder: Grinder | machines | solid | 6a6e78 5d616b | act=grinder hard=0.8 break=metal_scrap tags=machine pat=check
+fan_right: Fan right | machines | solid | 6a9ab8 5d8caa | act=push,0 hard=0.5 break=metal_scrap tags=machine
+fan_left: Fan left | machines | solid | 6ab8a8 5daa9a | act=push,1 hard=0.5 break=metal_scrap tags=machine
+fan_up: Fan up | machines | solid | 8a9ad8 7c8cca | act=push,2 hard=0.5 break=metal_scrap tags=machine
+magnet: Magnet | machines | solid | c83a3a b83030 d8dade | act=magnet,22 hard=0.6 cond=0.5 break=metal_scrap tags=machine
+portal_in: Portal in | machines | solid | 2a7af2 3a8aff | act=portal_in hard=0.95 glow=1.1,2a7aff tags=machine
+portal_out: Portal out | machines | solid | f28a2a ff9a3a | act=portal_out hard=0.95 glow=1.1,ff8a2a tags=machine
+drain: Drain | machines | solid | 3a3d44 30333a | act=void hard=0.9 tags=machine pat=check
+
+# ---- special ----
+torch: Torch | special | solid | a86a2a 985e22 | act=emit,fire,0.25 hard=0.3 glow=0.8,ff8a2a
+cold_torch: Cold torch | special | solid | 3a6aa8 2f5d98 | act=emit,cold_fire,0.25 hard=0.3 glow=0.8,4a9aff
+spout: Spout | special | solid | 4a7aa8 3e6d9a | act=emit,water,0.2 hard=0.6
+volcano: Magma spring | special | solid | 6a2a1a 5c2014 | act=emit,magma,0.06 hard=0.95 flow=0 glow=0.6,ff4a1a
+sun: Sun | special | solid | ffe07a fff0b0 ffd050 | act=emit,light,0.05 hard=0.98 flow=0 glow=3,ffd070
+random: Random | special | powder | f25a5a 5af28a 5a8af2 | act=any pat=place
+balloon: Balloon | special | powder | e8485a 4aa0e8 f2c84a 7ad86a | act=balloon hot=90>helium break=helium hard=0.01
+void: Void | special | solid | 0a0a14 14101e | act=void hard=1
+filler: Filler | special | solid | b0a8c8 a49cbc | act=filler,rock_wall hard=0.5
+rainbow: Rainbow | special | solid | f25a5a f2a05a f2e05a 6af27a 5ab0f2 8a6af2 d86af2 | pat=bands hard=0.3 glow=0.25
+antipowder: Antipowder | special | powder | e8a8f2 d898e4 | act=rise hard=0.1
+antifluid: Antifluid | special | liquid | a8e8f2 98d8e4 | act=rise hard=0.1
+gray_goo: Gray goo | special | powder | 8a8a8a 7c7c7c 989898 | dens=1500 act=goo,0.06 hot=900>dust hard=0.3
+virus: Virus | special | powder | d84ab8 c83ca8 | dens=1000 act=goo,0.03 life=300,900 hard=0.1
+ice_nine: Ice nine | special | solid | 9ab0ff 8aa2f8 b0c4ff | dens=950 hard=0.3 temp=0 hot=45>water
+antimatter: Antimatter | special | powder | 6a1a8a 8a2aaa 3a0a4a | dens=1000 act=eater,plasma,3 hard=0.1 glow=0.9,a83aff
+black_hole: Black hole | special | solid | 000000 0a0510 | act=hole,24 hard=1 glow=0.3,7a3aff
+snake: Snake | special | powder | f2e24a | act=snake,snake_body hard=0.1 glow=0.4
+snake_body: Snake's tail | special | solid | 4ab84a 3ea83e | life=90,90 hard=0.1 hidden
+life_cell: Life cell | special | solid | 5af2c8 4ae4b8 | act=conway hard=0.1 glow=0.7
+midas_touch: Midas touch | special | powder | ffd23a ffe27a | dens=19000 act=midas,gold hard=0.9 glow=0.4,ffc83a
+any_spark: Star | special | energy | ffffff | act=any,spark_red,4 glow=2 hidden
+
+# ==== What happens when they touch ====
+# a + b = what a becomes + what b becomes : chance >hotter-than <colder-than +heat
+# "." is nothing, "_" stays as it is, "#tag" is everything with that tag.
+
+# water and earth
+water + sand = . + wet_sand : 0.05
+water + dirt = . + mud : 0.05
+water + clay_soil = . + clay : 0.05
+water + dust = dirty_water + . : 0.2
+water + ash = dirty_water + . : 0.03
+water + salt = salt_water + . : 0.1
+water + sugar = sugar_water + . : 0.1
+water + quicklime = . + cement : 0.05 +60
+salt_water + sand = . + wet_sand : 0.02
+salt_water + dirt = . + mud : 0.03
+dirty_water + dirt = . + mud : 0.03
+dirty_water + charcoal = water + _ : 0.05
+dirty_water + sand = water + _ : 0.002
+snow + salt = salt_water + . : 0.05
+ice + salt = salt_water + . : 0.03
+snow + #water = _ + ice : 0.002 <0
+magma + #water = basalt + steam : 0.5
+magma + salt_water = obsidian + steam : 0.5
+magma + ice = obsidian + steam : 0.3
+magma + snow = basalt + steam : 0.4
+fire + water = . + _ : 0.6
+fire + foam = . + . : 0.6
+fire + carbon_dioxide = . + _ : 0.6
+fire + ice = . + water : 0.1
+fire + sand = . + _ : 0.05
+fire + oxygen = _ + fire : 0.8
+electric + water = . + oxygen : 0.05
+electric + oxygen = . + ozone : 0.1
+
+# metals and air
+iron + water = rust + _ : 0.0006
+iron + salt_water = rust + _ : 0.003
+steel + salt_water = rust + _ : 0.0004
+iron + oxygen = rust + . : 0.002
+metal_scrap + #water = rust + _ : 0.001
+molten_copper + molten_tin = molten_bronze + molten_bronze : 0.1
+molten_copper + molten_zinc = molten_brass + molten_brass : 0.1
+molten_iron + charcoal = molten_steel + . : 0.05
+molten_iron + coal = molten_steel + . : 0.05
+gallium + aluminum = _ + metal_scrap : 0.01
+molten_gallium + aluminum = _ + metal_scrap : 0.02
+mercury + gold = _ + mercury : 0.01
+sodium + #wet = fire + hydrogen : 0.3 +400
+potassium + #wet = plasma + hydrogen : 0.5 +700
+calcium + #water = quicklime + hydrogen : 0.05 +30
+rust + aluminum = thermite + _ : 0.02
+rust + charcoal = metal_scrap + carbon_dioxide : 0.01 >700
+thermite + water = _ + steam : 0.01 >800
+
+# chemistry
+baking_soda + vinegar = carbon_dioxide + foam : 0.4
+baking_soda + acid = salt + carbon_dioxide : 0.3
+lye + acid = salt + water : 0.4 +40
+lye + butter = . + soap : 0.05
+lye + oil = . + soap : 0.05
+lye + aluminum = _ + hydrogen : 0.02
+lye + #flesh = _ + slime : 0.03
+bleach + ammonia = chlorine + chlorine : 0.2
+bleach + vinegar = chlorine + . : 0.2
+bleach + dye = _ + water : 0.1
+bleach + ink = _ + water : 0.1
+soap + water = _ + foam : 0.01
+hydrogen + oxygen = steam + fire : 0.3 >500
+hydrogen + chlorine = acid_gas + acid_gas : 0.1 >200
+nitrogen + hydrogen = ammonia + . : 0.01 >400
+acid_gas + water = . + acid : 0.02
+chlorine + water = . + acid : 0.02
+sulfur + iron = _ + rust : 0.002 >200
+sulfur + charcoal = gunpowder + . : 0.004
+smog + water = . + dirty_water : 0.02
+ozone + smog = oxygen + . : 0.05
+ozone + stench = oxygen + . : 0.1
+fragrance + stench = . + . : 0.2
+soda + candy = foam + foam : 0.3
+seltzer + sugar = soda + . : 0.05
+carbon_dioxide + water = . + seltzer : 0.01
+slime + borax = gel + . : 0.1
+glue + borax = slime + . : 0.1
+dye + water = _ + dye : 0.01
+ink + water = _ + ink : 0.008
+foam + #wet = . + _ : 0.001
+magma + oil = _ + fire : 0.4
+molten_glass + dye = stained_glass + . : 0.3
+
+# life
+plant + #water = _ + plant : 0.04
+algae + water = _ + algae : 0.0015
+algae + carbon_dioxide = _ + oxygen : 0.05
+plant + carbon_dioxide = _ + oxygen : 0.05
+leaves + carbon_dioxide = _ + oxygen : 0.05
+plant + salt_water = dead_plant + _ : 0.01
+seeds + salt = dead_plant + _ : 0.05
+mycelium + dirt = _ + mycelium : 0.0015
+mycelium + #plant = _ + mulch : 0.0005
+mulch + worm = compost + _ : 0.02
+dead_plant + worm = compost + _ : 0.02
+compost + seeds = _ + flower_stem : 0.02
+cell + sugar_water = _ + cell : 0.05
+cell + water = _ + cell : 0.0008
+germ + #flesh = _ + rotten_meat : 0.004
+germ + cell = _ + germ : 0.02
+germ + milk = _ + yogurt : 0.02
+germ + #clean = . + _ : 0.4
+germ + alcohol = . + _ : 0.4
+germ + antidote = . + . : 0.3
+germ + vaccine = . + _ : 0.4
+rotten_meat + water = _ + dirty_water : 0.005
+meat + fly = rotten_meat + _ : 0.005
+ant + sugar = _ + . : 0.05
+ant + bread = _ + . : 0.01
+ant + candy = _ + . : 0.02
+termite + wood = _ + sawdust : 0.03
+termite + tree_trunk = _ + sawdust : 0.03
+termite + paper = _ + . : 0.05
+slug + salt = slime + . : 0.4
+snail + salt = quicklime + . : 0.3
+slug + #plant = _ + . : 0.02
+snail + #plant = _ + . : 0.01
+snail + acid = . + _ : 0.3
+spider + fly = _ + . : 0.5
+spider + ant = _ + . : 0.2
+spider + firefly = _ + . : 0.3
+frog + fly = _ + . : 0.7
+frog + ant = _ + . : 0.5
+frog + firefly = _ + . : 0.5
+frog + worm = _ + . : 0.2
+bird + worm = _ + . : 0.3
+bird + seeds = _ + . : 0.2
+bird + wheat_seed = _ + . : 0.2
+bird + butterfly = _ + . : 0.1
+bat + fly = _ + . : 0.5
+rat + cheese = _ + . : 0.05
+rat + bread = _ + . : 0.03
+rat + corn = _ + . : 0.05
+fish + algae = _ + water : 0.1
+fish + kelp = _ + water : 0.002
+fish + worm = _ + . : 0.3
+bee + petal = _ + pollen : 0.005
+bee + pollen = _ + honey : 0.05
+butterfly + pollen = _ + seeds : 0.02
+human + bread = _ + . : 0.02
+human + apple = _ + . : 0.05
+human + candy = _ + . : 0.05
+human + cooked_meat = _ + . : 0.02
+human + poison = rotten_meat + . : 0.3
+human_head + poison = rotten_meat + . : 0.3
+human + acid = blood + _ : 0.1
+human + radiation = zombie + . : 0.05
+human + blessing = _ + . : 1
+zombie + human = _ + zombie : 0.04
+zombie + human_head = _ + . : 0.04
+zombie + blessing = human + . : 0.5
+zombie + antidote = human + . : 0.2
+poison + #critter = _ + rotten_meat : 0.2
+poison + antidote = water + water : 0.3
+poison + #plant = _ + dead_plant : 0.05
+poison + water = _ + poison : 0.0005
+chlorine + #critter = _ + rotten_meat : 0.05
+chlorine + human = _ + rotten_meat : 0.01
+blessing + rotten_meat = . + meat : 0.5
+blessing + dead_plant = . + plant : 0.5
+blessing + ash = . + seeds : 0.2
+blessing + dirty_water = . + water : 0.5
+blessing + poison = . + water : 0.5
+blessing + virus = . + . : 1
+blessing + gray_goo = . + . : 0.5
+blessing + radiation = . + . : 1
+blessing + fire = . + . : 0.5
+bone + acid = . + _ : 0.05
+primordial_soup + electric = cell + . : 0.3
+primordial_soup + magma = algae + _ : 0.02
+egg + light = bird + . : 0.01
+
+# radiation
+radiation + #flesh = . + rotten_meat : 0.1
+radiation + #plant = . + dead_plant : 0.1
+radiation + water = . + dirty_water : 0.03
+radiation + cell = . + germ : 0.1
+radiation + ant = . + spider : 0.1
+radiation + rat = . + zombie : 0.05
+radiation + lead = . + _ : 1
+neutron + uranium = nuke_fire + neutron : 0.35 +600
+neutron + radium = radiation + neutron : 0.3 +300
+neutron + water = . + _ : 0.2 +20
+neutron + lead = . + _ : 0.8
+light + #plant = . + _ : 0.5
+light + ice = . + _ : 0.1 +4
+
+# the kitchen
+flour + water = dough + . : 0.1
+flour + milk = dough + . : 0.1
+flour + egg = dough + dough : 0.1
+dough + yeast = _ + dough : 0.03
+milk + yeast = yogurt + . : 0.05
+milk + vinegar = cheese + . : 0.03
+milk + chocolate_melt = _ + milk : 0.02
+cream + mixer = butter + _ : 0.02
+cream + sugar = ice_cream + . : 0.05 <-2
+juice + yeast = alcohol + _ : 0.01
+grape + yeast = alcohol + _ : 0.01
+alcohol + oxygen = vinegar + . : 0.005
+water + tea_leaf = tea + _ : 0.02 >60
+water + coffee_ground = coffee + _ : 0.03 >60
+water + cooked_meat = broth + _ : 0.01 >60
+water + meat = broth + _ : 0.005 >80
+sugar + dough = . + gingerbread : 0.01
+yolk + oil = mayo + mayo : 0.05
+yolk + vinegar = mayo + . : 0.05
+tomato + salt = ketchup + . : 0.03
+
+# the strange ones
+ice_nine + #wet = _ + ice_nine : 0.1
+ice_nine + ice = _ + ice_nine : 0.05
+virus + #clean = . + _ : 0.3
+virus + alcohol = . + _ : 0.3
+virus + vaccine = . + . : 0.5
+gray_goo + acid = . + _ : 0.3
+midas_touch + human = _ + gold : 1

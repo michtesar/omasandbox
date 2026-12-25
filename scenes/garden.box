@@ -1,0 +1,31 @@
+# Trees, grass, flowers and whoever lives there.
+size 240 130
+seed 21
+fill rock_wall 0 -4 -1 -1
+hills dirt 22 7 110
+line water 100 -30 128 -30 1
+scatter grass_seed 0 40 -1 90 0.02
+ticks 160
+scatter seeds 0 70 -1 100 0.006
+dot sapling 24 80
+dot sapling 58 80
+dot pinecone 150 80
+dot pinecone 164 80
+dot sapling 204 80
+dot pinecone 226 80
+ticks 900
+scatter grass_seed 0 40 -1 60 0.015
+ticks 700
+dot sun 210 18
+circle sun 210 18 6
+dot butterfly 80 70
+dot butterfly 120 76
+dot butterfly 180 70
+dot bee 60 84
+dot bee 100 80
+dot bird 40 30
+dot bird 90 24
+dot human 120 70
+dot frog 90 80
+dot frog 180 80
+ticks 200

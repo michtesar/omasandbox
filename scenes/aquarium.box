@@ -1,0 +1,47 @@
+# Glass, sand, weed and things that swim.
+size 220 120
+seed 5
+fill wood 0 -10 -1 -1
+fill glass 20 24 23 -11
+fill glass -24 24 -21 -11
+fill sand 24 -20 -25 -11
+fill water 24 32 -25 -21
+fill rock_wall 60 -26 72 -21
+fill rock_wall 63 -31 70 -26
+fill ruins 128 -38 131 -21
+fill ruins 142 -38 145 -21
+fill ruins 126 -41 147 -39
+dot kelp 34 -21
+dot kelp 38 -21
+dot kelp 41 -21
+dot kelp 90 -21
+dot kelp 94 -21
+dot kelp 160 -21
+dot kelp 165 -21
+dot kelp 168 -21
+dot kelp 174 -21
+dot coral 52 -21
+dot coral 54 -21
+dot coral 80 -21
+dot coral 104 -21
+dot coral 107 -21
+dot coral 119 -21
+dot coral 152 -21
+dot coral 182 -21
+dot coral 185 -21
+ticks 500
+dot fish 50 50
+dot fish 70 60
+dot fish 90 44
+dot fish 120 66
+dot fish 150 52
+dot fish 170 70
+dot fish 60 74
+dot jellyfish 100 50
+dot jellyfish 136 60
+dot jellyfish 178 46
+dot jellyfish 44 66
+fill light_bulb 70 8 150 9
+line wire 60 8 69 8 2
+fill battery 56 7 59 10
+ticks 60

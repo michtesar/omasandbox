@@ -1,0 +1,35 @@
+<RCC>
+    <qresource prefix="/">
+        <file>Main.qml</file>
+        <file>PixelButton.qml</file>
+        <file>ElementButton.qml</file>
+        <file>Panel.qml</file>
+        <file>SettingsPanel.qml</file>
+        <file>SavesPanel.qml</file>
+        <file>InfoPanel.qml</file>
+        <file>SearchPanel.qml</file>
+        <file>HelpPanel.qml</file>
+        <file>Hint.qml</file>
+        <file>PixelField.qml</file>
+        <file>PixelSlider.qml</file>
+        <file>PixelChoice.qml</file>
+        <file>i18n/en.json</file>
+        <file>i18n/cs.json</file>
+        <file>i18n/nl.json</file>
+        <file>shaders/screen.vert</file>
+        <file>shaders/light.frag</file>
+        <file>shaders/composite.frag</file>
+        <file alias="omasandbox.svg">../share/omasandbox.svg</file>
+        <file alias="data/elements.txt">../data/elements.txt</file>
+        <file alias="data/font.txt">../data/font.txt</file>
+        <file alias="scenes/order.txt">../scenes/order.txt</file>
+        <file alias="scenes/title.box">../scenes/title.box</file>
+        <file alias="scenes/volcano.box">../scenes/volcano.box</file>
+        <file alias="scenes/aquarium.box">../scenes/aquarium.box</file>
+        <file alias="scenes/garden.box">../scenes/garden.box</file>
+        <file alias="scenes/night-city.box">../scenes/night-city.box</file>
+        <file alias="scenes/storm.box">../scenes/storm.box</file>
+        <file alias="scenes/fireworks.box">../scenes/fireworks.box</file>
+        <file alias="scenes/foundry.box">../scenes/foundry.box</file>
+    </qresource>
+</RCC>

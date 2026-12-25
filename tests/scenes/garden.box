@@ -1,0 +1,10 @@
+# A sapling becomes a tree and a seed a stem. Once grown, they sleep.
+size 90 90
+fill dirt 0 -10 -1 -1
+dot sapling 30 -11
+dot seeds 65 -11
+ticks 3000
+expect count tree_trunk > 8
+expect count leaves > 15
+expect count petal > 0
+expect asleep

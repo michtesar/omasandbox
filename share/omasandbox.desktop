@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Omasandbox
+GenericName=Falling sand
+GenericName[cs]=Padající písek
+GenericName[nl]=Vallend zand
+Comment=Pour sand, water, fire and hundreds of other things together
+Comment[cs]=Sypej na sebe písek, vodu, oheň a stovky dalších věcí
+Comment[nl]=Gooi zand, water, vuur en honderden andere dingen bij elkaar
+Exec=omasandbox %f
+Icon=omasandbox
+Terminal=false
+Categories=Game;Simulation;
+Keywords=sand;pixel;simulation;physics;
+StartupWMClass=omasandbox

@@ -1,0 +1,10 @@
+# TNT waits for a spark, then takes the dirt around it along.
+size 100 60
+fill dirt 0 30 -1 -1
+fill tnt 48 34 52 38
+ticks 200
+expect count tnt = 25
+ignite 50 36
+ticks 120
+expect count tnt = 0
+expect count dirt < 2900

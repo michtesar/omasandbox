@@ -1,0 +1,26 @@
+# Weather over a village.
+size 240 130
+seed 9
+fill rock_wall 0 -4 -1 -1
+hills dirt 16 4 140
+ticks 60
+scatter grass_seed 0 70 -1 90 0.03
+dot pinecone 20 80
+dot sapling 100 80
+dot sapling 214 80
+ticks 900
+fill wood 50 -36 76 -17
+fill empty 53 -33 73 -19
+fill brick 48 -39 78 -37
+fill glass 58 -30 66 -25
+fill wood 140 -34 176 -15
+fill empty 143 -31 173 -17
+fill straw 137 -37 179 -35
+fill glass 150 -28 156 -23
+fill iron 158 -46 158 -38
+scatter rain_cloud 0 6 150 18 0.55
+scatter thunder_cloud 110 4 -1 16 0.6
+scatter cloud 20 2 200 8 0.2
+dot human 110 60
+dot human 190 60
+ticks 260

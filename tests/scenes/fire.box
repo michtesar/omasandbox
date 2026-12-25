@@ -1,0 +1,16 @@
+# Wood burns away, and a wall of rock keeps the fire from the other half.
+size 60 40
+fill rock_wall 30 0 31 -1
+fill wood 5 30 25 39
+fill wood 36 30 56 39
+ignite 5 30
+ticks 6000
+expect count wood = 210
+expect count ash > 100
+
+# Magma sets fire to what it touches.
+clear
+fill wood 5 30 25 39
+fill magma 5 20 25 29
+ticks 2000
+expect count wood < 100

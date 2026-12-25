@@ -1,0 +1,17 @@
+# Super heaters under a crucible of metal, and a mould waiting below.
+size 200 120
+seed 17
+fill concrete 0 -6 -1 -1
+fill tungsten 40 46 44 80
+fill tungsten 96 46 100 80
+fill tungsten 40 78 100 82
+fill super_heater 45 74 95 77
+fill copper 46 56 70 73
+fill tin 71 58 94 73
+fill empty 96 66 100 70
+line tungsten 99 72 140 78 2
+fill brick 128 -30 132 -7
+fill brick 172 -30 176 -7
+fill brick 128 -10 176 -7
+fill charcoal 10 -14 30 -7
+ticks 900

@@ -1,0 +1,21 @@
+# A mountain with a spring of magma in it, next to the sea.
+size 260 140
+seed 11
+fill rock_wall 0 -6 -1 -1
+fill sand 0 -14 70 -7
+fill sand 200 -12 -1 -7
+mound rock_wall 134 84 92 7
+fill empty 131 47 137 124
+fill volcano 131 118 137 124
+fill magma 131 47 137 117
+line empty 137 52 146 47 4
+fill salt_water 0 -34 48 -15
+fill salt_water 0 -34 62 -15
+dot sapling 226 -14
+dot sapling 236 -14
+dot pinecone 246 -14
+scatter grass_seed 214 -20 -1 -14 0.2
+dot fish 14 -20
+dot fish 22 -24
+dot fish 36 -20
+ticks 700

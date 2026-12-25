@@ -1,0 +1,12 @@
+# A battery lights a lamp through a wire, and not through a gap in one.
+size 60 30
+line wire 5 10 24 10
+dot battery 4 10
+dot light_bulb 25 10
+line wire 5 20 14 20
+line wire 17 20 24 20
+dot battery 4 20
+dot light_bulb 25 20
+ticks 90
+expect lit 25 10
+expect dark 25 20
